@@ -1,4 +1,4 @@
-## Auto-wire View
+## Views
 
 Model.Content.Modules => a nested content data type
 
@@ -21,7 +21,7 @@ Where:
 * {docType} => current page doc type
 * {moduleName} => the module doc type
 
-## Auto-wire Model
+## Models
 
 The plugin will auto-map the model using Our.Umbraco.Ditto to model types based on this order:
 
