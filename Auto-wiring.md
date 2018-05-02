@@ -14,8 +14,7 @@ The plugin will search for view paths at these locations on the order specified:
 ```csharp
 1. "~/Views/{docType}/{moduleName}.cshtml"
 2. "~/Views/{moduleName}/{moduleName}.cshtml"
-3. "~/Views/Modules/{moduleName}.cshtml"
-4. MVC view path locations with "Modules" as controller and "{moduleName}" as action.
+3. MVC view path locations with "Modules" as controller and "{moduleName}" as action such as "~/Views/Modules/{moduleName}.cshtml"
 ````
 
 Where:
