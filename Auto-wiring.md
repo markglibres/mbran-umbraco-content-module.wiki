@@ -12,8 +12,8 @@ Model.Content.Modules => a nested content data type
 The plugin will search for view paths at these locations on the order specified:
 
 ```csharp
-1. "~/Views/{docType}/{moduleName}/{moduleName}.cshtml"
-2. "~/Views/Modules/{moduleName}/{moduleName}.cshtml"
+1. "~/Views/{docType}/{moduleName}.cshtml"
+2. "~/Views/{moduleName}/{moduleName}.cshtml"
 3. "~/Views/Modules/{moduleName}.cshtml"
 ````
 
