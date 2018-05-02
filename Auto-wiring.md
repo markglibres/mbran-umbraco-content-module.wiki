@@ -1,6 +1,6 @@
 ## Views
 
-Model.Content.Modules => a nested content data type
+Assume we have a property called "Modules" which is a nested content data type:
 
 ```csharp
 @foreach (var module in Model.Content.Modules)
