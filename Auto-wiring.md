@@ -73,3 +73,20 @@ public class HeroBannerController : ModulesController
     }
 }
 ````
+
+You can define your own view path locations to search by overriding the method "GetViewPathLocations()"
+### Example:
+```csharp
+public class HeroBannerController : ModulesController
+{
+    protected override IEnumerable<string> GetViewPathLocations()
+    {
+        return new List<string>
+        {
+            "~/Views/MyLocation1/Hero.cshtml",
+            "~/Views/MyLocation1/Modules/Hero.cshtml",
+            "~/Views/MyLocation1/Theme1/Hero.cshtml",
+         };
+    }
+}
+````
