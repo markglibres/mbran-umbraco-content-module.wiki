@@ -5,4 +5,4 @@ Features:
 2. Ability to override module view per rendering doc type (page)
 3. Ability to override the default module view on a different folder
 
-
+See [Auto-wiring](https://github.com/markglibres/mbran-umbraco-content-module/wiki/Auto-wiring) for more details.
