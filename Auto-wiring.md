@@ -55,3 +55,21 @@ Module => HeroBanner doc type (~/Views/Modules/HeroBanner.cshtml)
 
 <div>@Model.TextMediaTitle</div>
 ````
+
+## Controller
+You can have a custom controller to write your business logic. Inherit your controller from "ModulesController" and create a method to override "Index". 
+
+### Example:
+```csharp
+public class HeroBannerController : ModulesController
+{
+    public override PartialViewResult Index()
+    {
+        //get the strongly-typed model
+        var model = GetStronglyTypedModel();
+
+        //call the module view, or you can call the default PartialView()
+        return ModuleView(model);
+    }
+}
+````
