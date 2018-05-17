@@ -128,5 +128,30 @@ public class HeroBannerController : ModulesController
     }
 }
 ````
+## Render Page Composition as a Module
+The plugin allows developers to render page composition as a module. 
+
+### For instance:
+
+Home (doc type)
+    - title (string property)
+    - description (string property)
+    - image (media picker)
+
+Then create a class (or use the auto-generated model from Models Builder for doc type compositions) that has properties that matches the property names, such as:
+
+```csharp
+public class MyPageComposition
+{
+    public string Title { get; set; }
+    public string Description { get; set; }
+}
+````
+
+Then on the Home template, you can render the current page as "MyPageComposition" by:
+
+```csharp
+<div>@(Html.Module<MyPageComposition>())</div>
+````
 
 ### **Note: view path locations are cached, so you need to restart your application if you want to add new views.**
