@@ -108,7 +108,7 @@ public class HeroBannerController : ModulesController
     }
 }
 ````
-The "ModuleView()" will search for the view path locations as mentioned the view auto-wiring section.
+The "ModuleView()" will search for the view path locations as mentioned on the view auto-wiring section.
 
 
 You can also define your own view path locations by overriding the method "GetViewPathLocations()"
