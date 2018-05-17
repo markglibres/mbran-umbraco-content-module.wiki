@@ -128,3 +128,5 @@ public class HeroBannerController : ModulesController
     }
 }
 ````
+
+Note: view path locations are cached, so you need to restart your application if you want to add new views.
