@@ -134,9 +134,9 @@ The plugin allows developers to render page composition as a module.
 ### For instance:
 
 Home (doc type)
-    - title (string property)
-    - description (string property)
-    - image (media picker)
+- title (string property)
+- description (string property)
+- image (media picker)
 
 Then create a class (or use the auto-generated model from Models Builder for doc type compositions) that has properties that matches the property names, such as:
 
