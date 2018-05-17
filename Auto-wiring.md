@@ -35,7 +35,7 @@ Home (your page)
             - Banner Item (a nested content item doc type)
             - Text Media Item (a nested content item doc type)
 
-On your Home template, you render the modules mentioned above, but on the "Banners.cshtml" partial view, you render the nested content items as:
+On your Home template, you render the modules as mentioned above, but on your "~/Views/Modules/Banners.cshtml" partial view, you render the nested content items as:
 
 ```csharp
 @foreach (var module in Model.bannerModules)
