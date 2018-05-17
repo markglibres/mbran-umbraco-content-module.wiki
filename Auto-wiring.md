@@ -138,7 +138,7 @@ Home (doc type)
 - description (string property)
 - image (media picker)
 
-Then create a class (or use the auto-generated model from Models Builder for doc type compositions) that has properties that matches the property names, such as:
+Then create a class (or use the auto-generated model from Models Builder for doc type compositions) with properties that matched the property names, such as:
 
 ```csharp
 public class MyPageComposition
