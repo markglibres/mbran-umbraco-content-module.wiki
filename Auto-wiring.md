@@ -1,6 +1,6 @@
 ## Views
 
-Assume we have a nested content property called "contentModules", then on our view template we render the nested items by calling the HtmlHelper extension "@Html.Module". 
+Assume we have a nested content property called "contentModules", and on our view template we render the nested items by: 
 
 ```csharp
 //this is using Model Builders
