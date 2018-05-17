@@ -92,7 +92,7 @@ And on your "~/Views/Modules/HeroBanner.cshtml", you will have:
 ````
 
 ## Controller
-You can have a custom controller to write your business logic by inheriting your custom controller from "ModulesController" and create a method to override "Index". 
+You can have a custom controller to write your business logic by inheriting from "ModulesController" and create a method that overrides "Index". 
 
 ### Example:
 ```csharp
