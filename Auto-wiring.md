@@ -1,26 +1,59 @@
 ## Views
 
-Assume we have a property called "Modules" which is a nested content data type:
+Assume we have a nested content property called "contentModules", then on our view template we render the nested items by calling the HtmlHelper extension "@Html.Module". 
 
 ```csharp
-@foreach (var module in Model.Content.Modules)
+//this is using Model Builders
+@inherits Umbraco.Web.Mvc.UmbracoTemplatePage<ContentModels.Home>
+@using MBran.ContentModule.Extensions
+
+@foreach (var contentItem in Model.Content.contentModules)
 {
-    @Html.Module(module)
+    @Html.Module(contentItem)
 }
 ````
-
-The plugin will search for view paths at these locations on the order specified:
+The helper will pass the item as the model and search for the view locations at the following order:
 
 ```csharp
-1. "~/Views/{docType}/{moduleName}.cshtml"
-2. "~/Views/{moduleName}/{moduleName}.cshtml"
-3. "~/Views/Modules/{moduleName}.cshtml"
+1. "~/Views/{currentPage-docType}/{item-docType}.cshtml"
+2. "~/Views/{item-docType}/{item-docType}.cshtml"
+3. "~/Views/Modules/{item-docType}.cshtml"
 4. default MVC view path locations 
 ````
 
-Where:
-* {docType} => current page doc type
-* {moduleName} => the module doc type
+### Submodules
+Submodules are content modules that are rendered within a module.
+
+For example:
+
+Home (your page)
+- contentModules (a nested content data type)
+    - Hero Banner (a nested content item doc type)
+    - Text Block (a nested content item doc type)
+    - Banners (a nested content item doc type)
+        - bannerModules (a nested content data type) **-> this is your submodules**
+            - Banner Item (a nested content item doc type)
+            - Text Media Item (a nested content item doc type)
+
+On your Home template, you render the modules mentioned above, but on the "Banners.cshtml" partial view, you render the nested content items as:
+
+```csharp
+@foreach (var module in Model.bannerModules)
+{
+    @Html.SubModule(module)
+}
+````
+
+The "SubModule" extension will search for the view locations at the following order:
+
+```csharp
+1. "~/Views/{currentPage-docType}/{mainModule-docType}/{item-docType}.cshtml"
+2. "~/Views/{mainModule-docType}/{item-docType}.cshtml"
+3. "~/Views/{currentPage-docType}/{item-docType}.cshtml"
+4. "~/Views/{item-docType}/{item-docType}.cshtml"
+5. "~/Views/Modules/{item-docType}.cshtml"
+6. default MVC view path locations 
+````
 
 ## Models
 
@@ -32,7 +65,7 @@ The plugin will auto-map the model using Our.Umbraco.Ditto to model types based 
 
 ### Example:
 
-Home.cshtml
+You have a page called "Home" with a nested content property called "contentModules" with a nested content item of doc type "HeroBanner". So on your Home template, you render the nested content modules by:
 
 ```csharp
 @inherits Umbraco.Web.Mvc.UmbracoTemplatePage<ContentModels.Home>
@@ -42,22 +75,24 @@ Home.cshtml
 	Layout = null;
 }
 
-@foreach (var module in Model.Content.Modules)
+@foreach (var contentItem in Model.Content.contentModules)
 {
-    @Html.Module(module)
+    @Html.Module(contentItem )
 }
 
 ````
 
-Module => HeroBanner doc type (~/Views/Modules/HeroBanner.cshtml)
+And on your "~/Views/Modules/HeroBanner.cshtml", you will have:
+
 ```csharp
 @model HeroBanner
 
 <div>@Model.TextMediaTitle</div>
+
 ````
 
 ## Controller
-You can have a custom controller to write your business logic. Inherit your controller from "ModulesController" and create a method to override "Index". 
+You can have a custom controller to write your business logic by inheriting your custom controller from "ModulesController" and create a method to override "Index". 
 
 ### Example:
 ```csharp
@@ -75,6 +110,7 @@ public class HeroBannerController : ModulesController
 ````
 
 You can define your own view path locations to search by overriding the method "GetViewPathLocations()"
+
 ### Example:
 ```csharp
 public class HeroBannerController : ModulesController
