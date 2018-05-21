@@ -136,8 +136,8 @@ public class HeroBannerController : ModulesController
     }
 }
 ````
-## Render Page Composition as a Module
-The plugin allows developers to render page composition as a module. 
+## Render Class Composition as a Module
+The plugin allows developers to render class composition as a module. 
 
 ### For instance:
 
@@ -156,10 +156,12 @@ public class MyPageComposition
 }
 ````
 
-Then on the Home template, you can render the current page as "MyPageComposition" by:
+Then on the Home template, you can render the item as "MyPageComposition" by:
 
 ```csharp
-<div>@(Html.Module<MyPageComposition>())</div>
+<div>@(Html.Module<MyPageComposition>(node))</div>
 ````
+
+If parameter is blank, it will render the current page composition as a module.
 
 ### **Note: view path locations are cached, so you need to restart your application if you want to add new views.**
