@@ -17,7 +17,7 @@ The helper will pass the item as the model and search for the view locations at 
 ```csharp
 1. "~/Views/Partials/Content/{currentPage-docType}/{item-docType}.cshtml"
 2. "~/Views/Partials/Content/{item-docType}/{item-docType}.cshtml"
-3. "~/Views/Partials/Content/Modules/{item-docType}.cshtml"
+3. "~/Views/Partials/Content/Default/{item-docType}.cshtml"
 4. default MVC view path locations 
 ````
 
@@ -51,7 +51,7 @@ The "SubModule" extension will search for the view locations at the following or
 2. "~/Views/Partials/Content/{mainModule-docType}/{item-docType}.cshtml"
 3. "~/Views/Partials/Content/{currentPage-docType}/{item-docType}.cshtml"
 4. "~/Views/Partials/Content/{item-docType}/{item-docType}.cshtml"
-5. "~/ViewsPartials/Content/Modules/{item-docType}.cshtml"
+5. "~/ViewsPartials/Content/Default/{item-docType}.cshtml"
 6. default MVC view path locations 
 ````
 
@@ -90,7 +90,7 @@ You have a page called "Home" with a nested content property called "contentModu
 
 ````
 
-And on your "~/Views/Modules/HeroBanner.cshtml", you will have:
+And on your "~/Views/Partials/Content/Default/HeroBanner.cshtml", you will have:
 
 ```csharp
 @model HeroBanner
