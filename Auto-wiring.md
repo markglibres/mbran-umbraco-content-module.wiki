@@ -100,7 +100,7 @@ And on your "~/Views/Partials/Content/Default/HeroBanner.cshtml", you will have:
 ````
 
 ## Controller
-You can have a custom controller to write your business logic by inheriting from "ModulesController" and create a method that overrides "Index". The ModulesController inherits from SurfaceController, so you can use all functionalities available from SurfaceController.
+You can have a custom controller to write your business logic by inheriting from "ModulesController" and create a method that overrides "Index". The ModulesController inherits from SurfaceController, so you can still use all functionalities available from it.
 
 ### Example:
 ```csharp
