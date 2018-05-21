@@ -1,5 +1,13 @@
 ## Views
 
+By default, view path locations will be searched within "~/Views/Partials/Content". This can be overridden on the web config with the key "MBran.ContentModule.Root".
+
+Example:
+
+```csharp
+<add key="MBran.ContentModule.Root" value="~/Views/Partials/MyTheme"/>
+````
+
 Assume we have a nested content property called "contentModules", and on our view template we render the nested items by: 
 
 ```csharp
@@ -15,9 +23,9 @@ Assume we have a nested content property called "contentModules", and on our vie
 The helper will pass the item as the model and search for the view locations at the following order:
 
 ```csharp
-1. "~/Views/{currentPage-docType}/{item-docType}.cshtml"
-2. "~/Views/{item-docType}/{item-docType}.cshtml"
-3. "~/Views/Modules/{item-docType}.cshtml"
+1. "~/Views/Partials/Content/{currentPage-docType}/{item-docType}.cshtml"
+2. "~/Views/Partials/Content/{item-docType}/{item-docType}.cshtml"
+3. "~/Views/Partials/Content/Modules/{item-docType}.cshtml"
 4. default MVC view path locations 
 ````
 
@@ -47,11 +55,11 @@ On your Home template, you render the modules as mentioned above, but on your "~
 The "SubModule" extension will search for the view locations at the following order:
 
 ```csharp
-1. "~/Views/{currentPage-docType}/{mainModule-docType}/{item-docType}.cshtml"
-2. "~/Views/{mainModule-docType}/{item-docType}.cshtml"
-3. "~/Views/{currentPage-docType}/{item-docType}.cshtml"
-4. "~/Views/{item-docType}/{item-docType}.cshtml"
-5. "~/Views/Modules/{item-docType}.cshtml"
+1. "~/Views/Partials/Content/{currentPage-docType}/{mainModule-docType}/{item-docType}.cshtml"
+2. "~/Views/Partials/Content/{mainModule-docType}/{item-docType}.cshtml"
+3. "~/Views/Partials/Content/{currentPage-docType}/{item-docType}.cshtml"
+4. "~/Views/Partials/Content/{item-docType}/{item-docType}.cshtml"
+5. "~/ViewsPartials/Content/Modules/{item-docType}.cshtml"
 6. default MVC view path locations 
 ````
 
