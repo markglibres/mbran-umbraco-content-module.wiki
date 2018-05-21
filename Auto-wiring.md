@@ -1,13 +1,5 @@
 ## Views
 
-By default, view path locations will be searched within "~/Views/Partials/Content". This can be overridden on the web config with the key "MBran.ContentModule.Root".
-
-Example:
-
-```csharp
-<add key="MBran.ContentModule.Root" value="~/Views/Partials/MyTheme"/>
-````
-
 Assume we have a nested content property called "contentModules", and on our view template we render the nested items by: 
 
 ```csharp
@@ -61,6 +53,14 @@ The "SubModule" extension will search for the view locations at the following or
 4. "~/Views/Partials/Content/{item-docType}/{item-docType}.cshtml"
 5. "~/ViewsPartials/Content/Modules/{item-docType}.cshtml"
 6. default MVC view path locations 
+````
+
+By default, view path locations will be searched within "~/Views/Partials/Content". This can be overridden on the web config with the key "MBran.ContentModule.Root".
+
+Example:
+
+```csharp
+<add key="MBran.ContentModule.Root" value="~/Views/Partials/MyTheme"/>
 ````
 
 ## Models
