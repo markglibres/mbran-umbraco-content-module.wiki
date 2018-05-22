@@ -12,7 +12,7 @@ Assume we have a nested content property called "contentModules", then on our vi
     @Html.Module(contentItem)
 }
 ````
-The helper will pass the item as the model and search for the view locations at the following order:
+The "Html.Module" extension will pass the item as the model and search for the view locations at the following order:
 
 ```csharp
 1. "~/Views/Partials/Content/{currentPage-docType}/{item-docType}.cshtml"
