@@ -21,6 +21,25 @@ The "Html.Module" extension will pass the item as the model and search for the v
 4. default MVC view path locations 
 ````
 
+A custom view directory can also be specified. For example:
+
+```csharp
+@foreach (var contentItem in Model.Content.contentModules)
+{
+    @Html.Module(contentItem,"~/Views/Partial/Custom")
+}
+````
+
+The view locations will then be searched on the following order:
+
+```csharp
+1. "~/Views/Partials/Custom/{item-docType}.cshtml"
+2. "~/Views/Partials/Content/{currentPage-docType}/{item-docType}.cshtml"
+3. "~/Views/Partials/Content/{item-docType}/{item-docType}.cshtml"
+4. "~/Views/Partials/Content/Default/{item-docType}.cshtml"
+5. default MVC view path locations 
+````
+
 ### Submodules
 Submodules are content modules that are rendered within a module.
 
