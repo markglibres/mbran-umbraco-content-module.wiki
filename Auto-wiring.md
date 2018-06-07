@@ -183,4 +183,4 @@ Then on the Home template, you can render the item as "MyPageComposition" by:
 
 If parameter is blank, it will render the current page composition as a module.
 
-### **Note: view path locations are cached, so you need to restart your application if you want to add new views.**
+### **Note: view path locations are heavily cached, so you need to set Debug=true if you want to add new views during development**
